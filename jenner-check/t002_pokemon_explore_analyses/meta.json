@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_pokemon_explore_analyses",
+  "source_file": "pokemeon/explore.sas",
+  "source_blob_sha": "0264971b483147ab8a5e5ab937c4b54dfa0fe9fc",
+  "source_commit": "fa03e1b192e10a00b74465984146da8fc41b6bef",
+  "notes": "Same script with the author's commented-out analysis blocks enabled verbatim (CONTENTS, PRINT, WHERE, FREQ, SORT, MEANS, BY-group FREQ, ODS graphics FREQ, SQL). Excluded blocks: the export/XLSX/PDF blocks (need output paths) and the MEANS CLASS/WAYS block. Same 30-row sample and path edits as t001."
+}

@@ -1,0 +1,359 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3          /* let the script's LIBNAME create its ./lib folder */
+4          options dlcreatedir;
+5
+6          /* write a 30-row sample of data/Pokemon.csv so the script's PROC IMPORT can read it */
+7          filename pkmn "pokemon_sample.csv";
+8          data _null_;
+9            file pkmn;
+10           input;
+11           put _infile_;
+12         datalines;
+44         ;
+45         run;
+NOTE: Writing to fileref pkmn (/tmp/work/r_4201c070ba2e46d3bc36bb887869385b/pokemon_sample.csv)
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+46
+47         /* Create a new lib for all pokemon tables */
+48         libname Pokemon './lib';
+NOTE: Library POKEMON was created.
+NOTE: Libref POKEMON was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_4201c070ba2e46d3bc36bb887869385b/lib
+49
+50
+51         /* Import the data */
+52         options validvarname=v7;
+NOTE: Option VALIDVARNAME changed to V7.
+53         proc import datafile="pokemon_sample.csv"
+54         			dbms=csv out=Pokemon.Base;
+55         run;
+30 rows created in POKEMON.BASE from pokemon_sample.csv.
+NOTE: POKEMON.BASE data set was successfully created.
+NOTE: PROCEDURE IMPORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+56
+57
+58         /* Print out variable and table details */
+59         proc contents data = pokemon.base;
+60         run;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+61
+62
+63         /* Print out the first few rows of the data */
+64         proc print data=Pokemon.Base;
+65         run;
+
+NOTE: There were 30 observations read from the data set POKEMON.BASE.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+66
+67
+68         /* Add extra cols to the data and make a new table */
+69         data Pokemon.detailed;
+70         	set Pokemon.Base;
+71         	DefenceScore = Defense + Sp__Def;
+72         	AttackScore = Attack + Sp__Atk;
+73         	AverageAttack  = AttackScore/2;
+74         run;
+
+NOTE: There were 30 observations read from the data set POKEMON.BASE.
+NOTE: The data set POKEMON.DETAILED has 30 observations and 16 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+75
+76
+77         /* Make a table with only Grass Pokemon */
+78         data Pokemon.detailedgrass;
+79         	set Pokemon.detailed;
+80         	where (Type_1 = "Grass" OR Type_2 = "Grass");
+81         run;
+
+NOTE: There were 4 observations read from the data set POKEMON.DETAILED.
+      WHERE (Type_1='Grass') or (Type_2='Grass');
+NOTE: The data set POKEMON.DETAILEDGRASS has 4 observations and 16 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+82
+83
+84         /* Print out the grass pokemone table */
+85         title "Grass Pokemon";
+86         proc print data = pokemon.detailedgrass;
+87         run;
+
+NOTE: There were 4 observations read from the data set POKEMON.DETAILEDGRASS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+88
+89
+90         /* Print out a more detailed list of pokemon */
+91         title "Pokemon with high attack scores";
+92         proc print data=pokemon.detailed;
+93         	var Name attackscore defencescore generation;
+94         	where attackscore > 300;
+95         run;
+NOTE: No observations were selected from data set POKEMON.DETAILED.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+96
+97
+98         /* Example of using macros with print and where statements */
+99         %let stat=attack;
+100        %let Min=50;
+101        %let Max=60;
+102        Title "Pokemon with &stat between &min and &max";
+103        proc print data = pokemon.detailed;
+104        	where &stat between &Min and &Max;
+105        	var Name attack;
+106        run;
+
+NOTE: There were 5 observations read from the data set POKEMON.DETAILED.
+      WHERE (attack>=50 and attack<=60);
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+107
+108
+109        /* freq will display the freq of data in each vars */
+110        /* Using tables we can select vars */
+111        /* Can also use the where command to select a subset of data  */
+112        proc freq data=pokemon.detailed;
+113        	where attack > 100;
+114        	tables Type_1 Type_2;
+115        run;
+NOTE: There were 4 observations read from the data set POKEMON.DETAILED.
+      WHERE attack>100;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+116
+117
+118        /* Example of using formating to round to nearest whole number */
+119        proc print data = pokemon.detailed(obs=10);
+120        	format averageattack 3.;
+121        	var name averageattack;
+122        run;
+
+NOTE: There were 10 observations read from the data set POKEMON.DETAILED.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+123
+124
+125        /* Sort data by variable */
+126        proc sort data=pokemon.detailed out=pokemon.sortedAttack;
+127        	by DESCENDING attack;
+128        run;
+NOTE: There were 30 observations read from the data set POKEMON.DETAILED.
+NOTE: The data set POKEMON.SORTEDATTACK has 30 observations and 16 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+129
+130
+131        /* example of keep/drop variables to make new table */
+132        data Pokemon.summary;
+133        	set Pokemon.detailed;
+134        	keep id name type_1 total;
+135        run;
+
+NOTE: There were 30 observations read from the data set POKEMON.DETAILED.
+NOTE: The data set POKEMON.SUMMARY has 30 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+136
+137
+138        /* Using if then do else do statments to assign new values to a var */
+139        data Pokemon.statCompare;
+140        	set pokemon.detailed;
+141        	if abs(AttackScore - DefenceScore) < 10 then combatGroup = 1;
+142        	else if abs(AttackScore - DefenceScore) < 50 then combatGroup = 2;
+143        	else if abs(AttackScore - DefenceScore) < 100 then combatGroup = 3;
+144        	else combatGroup = 4;
+145        	keep name Type_1 AttackScore DefenceScore combatGroup;
+146        run;
+
+NOTE: There were 30 observations read from the data set POKEMON.DETAILED.
+NOTE: The data set POKEMON.STATCOMPARE has 30 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+147
+148        proc freq data=Pokemon.statCompare;
+149        	tables combatGroup;
+150        run;
+NOTE: There were 30 observations read from the data set POKEMON.STATCOMPARE.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+151
+152
+153        /* How to use lables in means/freq/others */
+154        proc means data = pokemon.base;
+155        	var Sp__Atk Sp__Def;
+156        	label Sp__Atk="special attack" Sp__Def="special defence";
+157        run;
+NOTE: There were 30 observations read from the data set POKEMON.BASE.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+158
+159
+160        /* How to use lables in the print statement */
+161        proc print data=pokemon.base label;
+162        	var name Sp__Atk Sp__Def;
+163        	label Sp__Atk="special attack" Sp__Def="special defence";
+164        run;
+
+NOTE: There were 30 observations read from the data set POKEMON.BASE.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+165
+166
+167        /* Segmenting reports */
+168        /* Get more detailed reports by sorting first then getting freqs */
+169        proc sort data=pokemon.detailed out=pokemon.sortedType;
+170        	by Type_1;
+171        run;
+NOTE: There were 30 observations read from the data set POKEMON.DETAILED.
+NOTE: The data set POKEMON.SORTEDTYPE has 30 observations and 16 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+172
+173        proc freq data=pokemon.sortedType;
+174        	by type_1;
+175        	tables Type_2;
+176        run;
+NOTE: There were 30 observations read from the data set POKEMON.SORTEDTYPE.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+177
+178
+179        /* More detailed printing */
+180        proc sort data = pokemon.statCompare out=pokemon.subsetSort;
+181        	by type_1 descending attackscore;
+182        	where combatgroup = 1;
+183        run;
+NOTE: There were 13 observations read from the data set POKEMON.STATCOMPARE.
+      WHERE combatgroup=1;
+NOTE: The data set POKEMON.SUBSETSORT has 13 observations and 5 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+184
+185        title "Strong Pokemon";
+186        proc print data = pokemon.subsetSort noobs;
+187        	var name attackscore;
+188        	by type_1;
+189        run;
+
+NOTE: There were 13 observations read from the data set POKEMON.SUBSETSORT.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+190
+191
+192        /* Freq report options */
+193        ods graphics on;
+NOTE: ODS Graphics is ON (format=SVG).
+194        ods noproctitle;
+195        title "Freq Reports";
+196        proc freq data = pokemon.detailed order=freq nlevels;
+197        	table type_1 / nocum plots=freqplot(orient=horizontal scale=PERCENT);
+198        run;
+NOTE: There were 30 observations read from the data set POKEMON.DETAILED.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+199
+200
+201        /* Two way frequency reports */
+202        proc freq data=pokemon.detailed noprint;
+203        	tables type_1*generation / norow nocol nopercent out=pokemon.gentypecount;
+204        run;
+NOTE: There were 30 observations read from the data set POKEMON.DETAILED.
+NOTE: The data set POKEMON.GENTYPECOUNT has 6 observations and 4 variables.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+205
+206
+207        /* Sample SQL Statements */
+208        proc sql;
+209        select propcase(name) as Name, attackscore, generation
+210        	from pokemon.detailed
+211        	where attackscore > 200
+212        	order by generation desc, attackscore desc;
+213        quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.02 seconds
+      
+
+214
+215        /* Reset Title */
+216        title;
+217
