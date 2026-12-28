@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_pokemon_explore",
+  "source_file": "pokemeon/explore.sas",
+  "source_blob_sha": "0264971b483147ab8a5e5ab937c4b54dfa0fe9fc",
+  "source_commit": "fa03e1b192e10a00b74465984146da8fc41b6bef",
+  "notes": "Active code of pokemeon/explore.sas (LIBNAME, PROC IMPORT, derived-score DATA step), unchanged except the two /folders/... paths. Sample: first 30 rows of data/Pokemon.csv written by the autoexec; options dlcreatedir lets the LIBNAME create ./lib."
+}

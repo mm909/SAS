@@ -1,0 +1,345 @@
+                                                   The Jenner System               04:56 Monday, December 28, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                         Data Set Name        POKEMON.BASE           Observations          30
+                         Member Type          DATA                   Variables             13
+                         Engine               PARQUET                Indexes               0
+                         Created              12/28/2026 04:56:13    Observation Length    120
+                         Last Modified        12/28/2026 04:56:13    Deleted Observations  0
+                         Protection                                  Compressed            NO
+                         Data Set Type                               Sorted                NO
+                         Label
+                         Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+                                        Data Set Page Size  16384
+                                        Max Obs per Page    136
+                                        Filename            ././lib/base.parquet
+                                        Release Created     1.5.149
+                                        Host Created        LINUX
+                                        Inode Number        12023202
+                                        Access Permission   rw-r--r--
+                                        File Size (bytes)   9809
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                  #    Variable      Type    Len    Format    Informat
+
+                                  7    Attack        Num       8              BEST32.
+                                  8    Defense       Num       8              BEST32.
+                                 12    Generation    Num       8              BEST32.
+                                  6    HP            Num       8              BEST32.
+                                  1    id            Num       8              BEST32.
+                                 13    Legendary     Char      5    $5.       $5.
+                                  2    Name          Char     25    $25.      $25.
+                                 11    Speed         Num       8              BEST32.
+                                  9    Sp__Atk       Num       8              BEST32.
+                                 10    Sp__Def       Num       8              BEST32.
+                                  5    Total         Num       8              BEST32.
+                                  3    Type_1        Char      5    $5.       $5.
+                                  4    Type_2        Char      6    $6.       $6.
+
+                                                   The Jenner System               04:56 Monday, December 28, 2026     2
+
+                                                                                 Sp_  Sp_
+                                                                                  _    _
+ Obs  id  Name                       Type_1  Type_2  Total  HP  Attack  Defense  Atk  Def  Speed  Generation  Legendary
+
+   1   1  Bulbasaur                  Grass   Poison   318   45     49      49     65   65    45        1        FALSE
+   2   2  Ivysaur                    Grass   Poison   405   60     62      63     80   80    60        1        FALSE
+   3   3  Venusaur                   Grass   Poison   525   80     82      83    100  100    80        1        FALSE
+   4   3  VenusaurMega Venusaur      Grass   Poison   625   80    100     123    122  120    80        1        FALSE
+   5   4  Charmander                 Fire             309   39     52      43     60   50    65        1        FALSE
+   6   5  Charmeleon                 Fire             405   58     64      58     80   65    80        1        FALSE
+   7   6  Charizard                  Fire    Flying   534   78     84      78    109   85   100        1        FALSE
+   8   6  CharizardMega Charizard X  Fire    Dragon   634   78    130     111    130   85   100        1        FALSE
+   9   6  CharizardMega Charizard Y  Fire    Flying   634   78    104      78    159  115   100        1        FALSE
+  10   7  Squirtle                   Water            314   44     48      65     50   64    43        1        FALSE
+  11   8  Wartortle                  Water            405   59     63      80     65   80    58        1        FALSE
+  12   9  Blastoise                  Water            530   79     83     100     85  105    78        1        FALSE
+  13   9  BlastoiseMega Blastoise    Water            630   79    103     120    135  115    78        1        FALSE
+  14  10  Caterpie                   Bug              195   45     30      35     20   20    45        1        FALSE
+  15  11  Metapod                    Bug              205   50     20      55     25   25    30        1        FALSE
+  16  12  Butterfree                 Bug     Flying   395   60     45      50     90   80    70        1        FALSE
+  17  13  Weedle                     Bug     Poison   195   40     35      30     20   20    50        1        FALSE
+  18  14  Kakuna                     Bug     Poison   205   45     25      50     25   25    35        1        FALSE
+  19  15  Beedrill                   Bug     Poison   395   65     90      40     45   80    75        1        FALSE
+  20  15  BeedrillMega Beedrill      Bug     Poison   495   65    150      40     15   80   145        1        FALSE
+  21  16  Pidgey                     Norma   Flying   251   40     45      40     35   35    56        1        FALSE
+  22  17  Pidgeotto                  Norma   Flying   349   63     60      55     50   50    71        1        FALSE
+  23  18  Pidgeot                    Norma   Flying   479   83     80      75     70   70   101        1        FALSE
+  24  18  PidgeotMega Pidgeot        Norma   Flying   579   83     80      80    135   80   121        1        FALSE
+  25  19  Rattata                    Norma            253   30     56      35     25   35    72        1        FALSE
+  26  20  Raticate                   Norma            413   55     81      60     50   70    97        1        FALSE
+  27  21  Spearow                    Norma   Flying   262   40     60      30     31   31    70        1        FALSE
+  28  22  Fearow                     Norma   Flying   442   65     90      65     61   61   100        1        FALSE
+  29  23  Ekans                      Poiso            288   35     60      44     40   54    55        1        FALSE
+  30  24  Arbok                      Poiso            438   60     85      69     65   79    80        1        FALSE
+
+                                                     Grass Pokemon                 04:56 Monday, December 28, 2026     3
+
+                                                                                                                      A
+                                                                                                          D           v
+                                                                                                          e     A     e
+                                                                                             G            f     t     r
+                                                                                             e     L      e     t     a
+                                                                                             n     e      n     a     g
+                                                                       D     S     S         e     g      c     c     e
+                                      T       T                  A     e     p     p         r     e      e     k     A
+                                      y       y       T          t     f     _     _     S   a     n      S     S     t
+                    N                 p       p       o          t     e     _     _     p   t     d      c     c     t
+O                   a                 e       e       t          a     n     A     D     e   i     a      o     o     a
+b   i               m                 _       _       a     H    c     s     t     e     e   o     r      r     r     c
+s   d               e                 1       2       l     P    k     e     k     f     d   n     y      e     e     k
+
+1   1   Bulbasaur                   Grass   Poison   318   45    49    49    65    65   45   1   FALSE   114   114    57
+2   2   Ivysaur                     Grass   Poison   405   60    62    63    80    80   60   1   FALSE   143   142    71
+3   3   Venusaur                    Grass   Poison   525   80    82    83   100   100   80   1   FALSE   183   182    91
+4   3   VenusaurMega Venusaur       Grass   Poison   625   80   100   123   122   120   80   1   FALSE   243   222   111
+
+                                         Pokemon with attack between 50 and 60     04:56 Monday, December 28, 2026     4
+
+                                       Obs    Name                         Attack
+
+                                         5    Charmander                     52
+                                        22    Pidgeotto                      60
+                                        25    Rattata                        56
+                                        27    Spearow                        60
+                                        29    Ekans                          60
+
+                                         Pokemon with attack between 50 and 60     04:56 Monday, December 28, 2026     5
+
+                                                   The FREQ Procedure
+
+                                                                 Cumulative    Cumulative
+                              Type_1    Frequency     Percent     Frequency      Percent
+                              -----------------------------------------------------------
+                              Bug              1       25.00             1        25.00
+                              Fire             2       50.00             3        75.00
+                              Water            1       25.00             4       100.00
+
+                                                                 Cumulative    Cumulative
+                              Type_2    Frequency     Percent     Frequency      Percent
+                              -----------------------------------------------------------
+                              Dragon           1       33.33             1        33.33
+                              Flying           1       33.33             2        66.67
+                              Poison           1       33.33             3       100.00
+
+                                                 Frequency Missing = 1
+                                         Pokemon with attack between 50 and 60     04:56 Monday, December 28, 2026     6
+
+                                                                          Average
+                                      Obs    Name                          Attack
+
+                                        1    Bulbasaur                       57
+                                        2    Ivysaur                         71
+                                        3    Venusaur                        91
+                                        4    VenusaurMega Venusaur          111
+                                        5    Charmander                      56
+                                        6    Charmeleon                      72
+                                        7    Charizard                       97
+                                        8    CharizardMega Charizard X      130
+                                        9    CharizardMega Charizard Y      132
+                                       10    Squirtle                        49
+
+                                         Pokemon with attack between 50 and 60     04:56 Monday, December 28, 2026     7
+
+                                                   The FREQ Procedure
+
+                                                                    Cumulative    Cumulative
+                            combatGroup    Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                                      1          13       43.33            13        43.33
+                                      2          14       46.67            27        90.00
+                                      3           3       10.00            30       100.00
+                                         Pokemon with attack between 50 and 60     04:56 Monday, December 28, 2026     8
+
+                                                  The MEANS Procedure
+
+           Variable    Label               N            Mean         Std Dev         Minimum         Maximum
+           -------------------------------------------------------------------------------------------------
+           Sp__Atk     special attack     30      68.0666667      39.6692649      15.0000000     159.0000000
+           Sp__Def     special defence    30      67.4666667      28.6822465      20.0000000     120.0000000
+           -------------------------------------------------------------------------------------------------
+
+                                         Pokemon with attack between 50 and 60     04:56 Monday, December 28, 2026     9
+
+                                                                     special    special
+                                 Obs    Name                          attack    defence
+
+                                   1    Bulbasaur                       65         65
+                                   2    Ivysaur                         80         80
+                                   3    Venusaur                       100        100
+                                   4    VenusaurMega Venusaur          122        120
+                                   5    Charmander                      60         50
+                                   6    Charmeleon                      80         65
+                                   7    Charizard                      109         85
+                                   8    CharizardMega Charizard X      130         85
+                                   9    CharizardMega Charizard Y      159        115
+                                  10    Squirtle                        50         64
+                                  11    Wartortle                       65         80
+                                  12    Blastoise                       85        105
+                                  13    BlastoiseMega Blastoise        135        115
+                                  14    Caterpie                        20         20
+                                  15    Metapod                         25         25
+                                  16    Butterfree                      90         80
+                                  17    Weedle                          20         20
+                                  18    Kakuna                          25         25
+                                  19    Beedrill                        45         80
+                                  20    BeedrillMega Beedrill           15         80
+                                  21    Pidgey                          35         35
+                                  22    Pidgeotto                       50         50
+                                  23    Pidgeot                         70         70
+                                  24    PidgeotMega Pidgeot            135         80
+                                  25    Rattata                         25         35
+                                  26    Raticate                        50         70
+                                  27    Spearow                         31         31
+                                  28    Fearow                          61         61
+                                  29    Ekans                           40         54
+                                  30    Arbok                           65         79
+
+                                         Pokemon with attack between 50 and 60     04:56 Monday, December 28, 2026    10
+
+------------------------------------------------------ Type_1=Bug ------------------------------------------------------
+
+                                                   The FREQ Procedure
+
+                                                                 Cumulative    Cumulative
+                              Type_2    Frequency     Percent     Frequency      Percent
+                              -----------------------------------------------------------
+                              Flying           1       20.00             1        20.00
+                              Poison           4       80.00             5       100.00
+
+                                                 Frequency Missing = 2
+                                         Pokemon with attack between 50 and 60     04:56 Monday, December 28, 2026    11
+
+----------------------------------------------------- Type_1=Fire ------------------------------------------------------
+
+                                                   The FREQ Procedure
+
+                                                                 Cumulative    Cumulative
+                              Type_2    Frequency     Percent     Frequency      Percent
+                              -----------------------------------------------------------
+                              Dragon           1       33.33             1        33.33
+                              Flying           2       66.67             3       100.00
+
+                                                 Frequency Missing = 2
+                                         Pokemon with attack between 50 and 60     04:56 Monday, December 28, 2026    12
+
+----------------------------------------------------- Type_1=Grass -----------------------------------------------------
+
+                                                   The FREQ Procedure
+
+                                                                 Cumulative    Cumulative
+                              Type_2    Frequency     Percent     Frequency      Percent
+                              -----------------------------------------------------------
+                              Poison           4      100.00             4       100.00
+                                         Pokemon with attack between 50 and 60     04:56 Monday, December 28, 2026    13
+
+----------------------------------------------------- Type_1=Norma -----------------------------------------------------
+
+                                                   The FREQ Procedure
+
+                                                                 Cumulative    Cumulative
+                              Type_2    Frequency     Percent     Frequency      Percent
+                              -----------------------------------------------------------
+                              Flying           6      100.00             6       100.00
+
+                                                 Frequency Missing = 2
+                                         Pokemon with attack between 50 and 60     04:56 Monday, December 28, 2026    14
+
+----------------------------------------------------- Type_1=Poiso -----------------------------------------------------
+
+                                                   The FREQ Procedure
+
+                                                                 Cumulative    Cumulative
+                              Type_2    Frequency     Percent     Frequency      Percent
+                              -----------------------------------------------------------
+
+                                                 Frequency Missing = 2
+                                         Pokemon with attack between 50 and 60     04:56 Monday, December 28, 2026    15
+
+----------------------------------------------------- Type_1=Water -----------------------------------------------------
+
+                                                   The FREQ Procedure
+
+                                                                 Cumulative    Cumulative
+                              Type_2    Frequency     Percent     Frequency      Percent
+                              -----------------------------------------------------------
+
+                                                 Frequency Missing = 4
+                                                     Strong Pokemon                04:56 Monday, December 28, 2026    16
+
+------------------------------------------------------ Type_1=Bug ------------------------------------------------------
+
+                                                                       Attack
+                                          Name                          Score
+
+                                          Butterfree                     135
+                                          Weedle                          55
+                                          Caterpie                        50
+
+----------------------------------------------------- Type_1=Grass -----------------------------------------------------
+
+                                                                       Attack
+                                          Name                          Score
+
+                                          Venusaur                       182
+                                          Ivysaur                        142
+                                          Bulbasaur                      114
+
+----------------------------------------------------- Type_1=Norma -----------------------------------------------------
+
+                                                                       Attack
+                                          Name                          Score
+
+                                          Pidgeot                        150
+                                          Raticate                       131
+                                          Pidgeotto                      110
+                                          Pidgey                          80
+
+----------------------------------------------------- Type_1=Poiso -----------------------------------------------------
+
+                                                                       Attack
+                                          Name                          Score
+
+                                          Arbok                          150
+                                          Ekans                          100
+
+----------------------------------------------------- Type_1=Water -----------------------------------------------------
+
+                                                                       Attack
+                                          Name                          Score
+
+                                          BlastoiseMega Blastoise        238
+
+                                                      Freq Reports                 04:56 Monday, December 28, 2026    17
+
+Number of Variable Levels
+
+Variable                 Levels
+--------------------------------
+Type_1                        6
+
+
+                                            Type_1    Frequency     Percent
+                                            -------------------------------
+                                            Norma            8       26.67
+                                            Bug              7       23.33
+                                            Fire             5       16.67
+                                            Grass            4       13.33
+                                            Water            4       13.33
+                                            Poiso            2        6.67
+                                                      Freq Reports                 04:56 Monday, December 28, 2026    18
+
+Name                       AttackScore  Generation
+--------------------------------------------------
+Charizardmega Charizard Y          263           1
+Charizardmega Charizard X          260           1
+Blastoisemega Blastoise            238           1
+Venusaurmega Venusaur              222           1
+Pidgeotmega Pidgeot                215           1

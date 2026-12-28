@@ -1,0 +1,270 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3          /* let the script's LIBNAME create its ./lib folder */
+4          options dlcreatedir;
+5
+6          /* write a 30-row sample of data/Pokemon.csv so the script's PROC IMPORT can read it */
+7          filename pkmn "pokemon_sample.csv";
+8          data _null_;
+9            file pkmn;
+10           input;
+11           put _infile_;
+12         datalines;
+44         ;
+45         run;
+NOTE: Writing to fileref pkmn (/tmp/work/r_532dacef18a54d3581f23808667b2d3a/pokemon_sample.csv)
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+46
+47         /* Create a new lib for all pokemon tables */
+48         libname Pokemon './lib';
+NOTE: Library POKEMON was created.
+NOTE: Libref POKEMON was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_532dacef18a54d3581f23808667b2d3a/lib
+49
+50
+51         /* Import the data */
+52         options validvarname=v7;
+NOTE: Option VALIDVARNAME changed to V7.
+53         proc import datafile="pokemon_sample.csv"
+54         			dbms=csv out=Pokemon.Base;
+55         run;
+30 rows created in POKEMON.BASE from pokemon_sample.csv.
+NOTE: POKEMON.BASE data set was successfully created.
+NOTE: PROCEDURE IMPORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+56
+57
+58         /* Print out variable and table details */
+59         /* proc contents data = pokemon.base; */
+60         /* run; */
+61
+62
+63         /* Print out the first few rows of the data */
+64         /* proc print data=Pokemon.Base; */
+65         /* run; */
+66
+67
+68         /* Add extra cols to the data and make a new table */
+69         data Pokemon.detailed;
+70         	set Pokemon.Base;
+71         	DefenceScore = Defense + Sp__Def;
+72         	AttackScore = Attack + Sp__Atk;
+73         	AverageAttack  = AttackScore/2;
+74         run;
+
+NOTE: There were 30 observations read from the data set POKEMON.BASE.
+NOTE: The data set POKEMON.DETAILED has 30 observations and 16 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+75
+76
+77         /* Make a table with only Grass Pokemon */
+78         /* data Pokemon.detailedgrass; */
+79         /* 	set Pokemon.detailed; */
+80         /* 	where (Type_1 = "Grass" OR Type_2 = "Grass"); */
+81         /* run; */
+82
+83
+84         /* Print out the grass pokemone table */
+85         /* title "Grass Pokemon"; */
+86         /* proc print data = pokemon.detailedgrass; */
+87         /* run; */
+88
+89
+90         /* Print out a more detailed list of pokemon */
+91         /* title "Pokemon with high attack scores"; */
+92         /* proc print data=pokemon.detailed; */
+93         /* 	var Name attackscore defencescore generation; */
+94         /* 	where attackscore > 300; */
+95         /* run; */
+96
+97
+98         /* More detailed print statements */
+99         /* between is inclusive */
+100        /* % is wild for any number of char */
+101        /* _ is wild for a single char */
+102        /* proc print data = pokemon.detailed; */
+103        /* 	where Type_2 is missing; */
+104        /* 	where Type_2 is not missing; */
+105        /* 	where attackScore between 100 and 150; */
+106        /* 	where Type_1 like "G%"; */
+107        /* run; */
+108
+109
+110        /* Example of using macros with print and where statements */
+111        /* %let stat=attack; */
+112        /* %let Min=50; */
+113        /* %let Max=60; */
+114        /* Title "Pokemon with &stat between &min and &max"; */
+115        /* proc print data = pokemon.detailed; */
+116        /* 	where &stat between &Min and &Max; */
+117        /* 	var Name attack; */
+118        /* run; */
+119
+120
+121        /* freq will display the freq of data in each vars */
+122        /* Using tables we can select vars */
+123        /* Can also use the where command to select a subset of data  */
+124        /* proc freq data=pokemon.detailed; */
+125        /* 	where attack > 100; */
+126        /* 	tables Type_1 Type_2; */
+127        /* run; */
+128
+129
+130        /* Example of using formating to round to nearest whole number */
+131        /* proc print data = pokemon.detailed(obs=10); */
+132        /* 	format averageattack 3.; */
+133        /* 	var name averageattack; */
+134        /* run; */
+135
+136
+137        /* Sort data by variable */
+138        /* proc sort data=pokemon.detailed out=pokemon.sortedAttack; */
+139        /* 	by DESCENDING attack; */
+140        /* run; */
+141
+142
+143        /* example of keep/drop variables to make new table */
+144        /* data Pokemon.summary; */
+145        /* 	set Pokemon.detailed; */
+146        /* 	keep id name type_1 total; */
+147        /* run; */
+148
+149
+150        /* Using if then do else do statments to assign new values to a var */
+151        /* data Pokemon.statCompare; */
+152        /* 	set pokemon.detailed; */
+153        /* 	if abs(AttackScore - DefenceScore) < 10 then combatGroup = 1; */
+154        /* 	else if abs(AttackScore - DefenceScore) < 50 then combatGroup = 2; */
+155        /* 	else if abs(AttackScore - DefenceScore) < 100 then combatGroup = 3; */
+156        /* 	else combatGroup = 4; */
+157        /* 	keep name Type_1 AttackScore DefenceScore combatGroup; */
+158        /* run; */
+159
+160        /* proc freq data=Pokemon.statCompare; */
+161        /* 	tables combatGroup; */
+162        /* run; */
+163
+164
+165        /* How to use lables in means/freq/others */
+166        /* proc means data = pokemon.base; */
+167        /* 	var Sp__Atk Sp__Def; */
+168        /* 	label Sp__Atk="special attack" Sp__Def="special defence"; */
+169        /* run; */
+170
+171
+172        /* How to use lables in the print statement */
+173        /* proc print data=pokemon.base label; */
+174        /* 	var name Sp__Atk Sp__Def; */
+175        /* 	label Sp__Atk="special attack" Sp__Def="special defence"; */
+176        /* run; */
+177
+178
+179        /* Segmenting reports */
+180        /* Get more detailed reports by sorting first then getting freqs */
+181        /* proc sort data=pokemon.detailed out=pokemon.sortedType; */
+182        /* 	by Type_1; */
+183        /* run; */
+184        /*  */
+185        /* proc freq data=pokemon.sortedType; */
+186        /* 	by type_1; */
+187        /* 	tables Type_2; */
+188        /* run; */
+189
+190
+191        /* More detailed printing */
+192        /* proc sort data = pokemon.statCompare out=pokemon.subsetSort; */
+193        /* 	by type_1 descending attackscore; */
+194        /* 	where combatgroup = 1; */
+195        /* run; */
+196        /*  */
+197        /* title "Strong Pokemon"; */
+198        /* proc print data = pokemon.subsetSort noobs; */
+199        /* 	var name attackscore; */
+200        /* 	by type_1; */
+201        /* run; */
+202
+203
+204        /* Freq report options */
+205        /* ods graphics on; */
+206        /* ods noproctitle; */
+207        /* title "Freq Reports"; */
+208        /* proc freq data = pokemon.detailed order=freq nlevels; */
+209        /* 	table type_1 / nocum plots=freqplot(orient=horizontal scale=PERCENT); */
+210        /* run; */
+211
+212
+213        /* Two way frequency reports */
+214        /* proc freq data=pokemon.detailed noprint; */
+215        /* 	tables type_1*generation / norow nocol nopercent out=pokemon.gentypecount; */
+216        /* run; */
+217
+218
+219        /* Using class and ways to get stats with means proc */
+220        /* proc means data=pokemon.detailed mean median min max maxdec=0 noobs; */
+221        /* 	var AttackScore; */
+222        /* 	class Legendary Type_1; */
+223        /* 	ways 0 1 2; */
+224        /* run; */
+225
+226
+227        /* Export to CSV */
+228        /* proc export data = pokemon.detailed  */
+229        /* 			outfile="/folders/myfolders/Pokemon/export/detailed.csv"  */
+230        /* 			dbms=csv */
+231        /* 			replace; */
+232        /* run; */
+233
+234
+235        /* Export to XLSX using libname */
+236        /* libname xlout xlsx "/folders/myfolders/Pokemon/export/detailed.xlsx"; */
+237        /* data xlout.detailed; */
+238        /* 	set pokemon.detailed; */
+239        /* run; */
+240        /*  */
+241        /* libname xlout clear; */
+242
+243
+244
+245        /* ods pdf file="/folders/myfolders/Pokemon/export/detailed.pdf" startpage=no style=journal pdftoc=1; */
+246        /*  */
+247        /* Freq report options */
+248        /* ods graphics on; */
+249        /* ods noproctitle; */
+250        /* title "Freq Reports"; */
+251        /* proc freq data = pokemon.detailed order=freq nlevels; */
+252        /* 	table type_1 / nocum plots=freqplot(orient=horizontal scale=PERCENT); */
+253        /* run; */
+254        /*  */
+255        /*  */
+256        /* Two way frequency reports */
+257        /* proc freq data=pokemon.detailed noprint; */
+258        /* 	tables type_1*generation / norow nocol nopercent out=pokemon.gentypecount; */
+259        /* run; */
+260        /*  */
+261        /* ods pdf close; */
+262
+263        /* Sample SQL Statements */
+264        /* proc sql; */
+265        /* select propcase(name) as Name, attackscore, generation */
+266        /* 	from pokemon.detailed */
+267        /* 	where attackscore > 200 */
+268        /* 	order by generation desc, attackscore desc; */
+269        /* quit; */
+270
+271        /* Reset Title */
+272        title;
+273
